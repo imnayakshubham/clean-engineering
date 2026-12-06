@@ -1,4 +1,4 @@
-# engineering-guardrails — Detailed Checklists
+# clean-engineering — Detailed Checklists
 
 Supporting checklists for `SKILL.md`. Load only the section its trigger calls for (see "When to load references" in `SKILL.md`); at **strict** intensity, load all sections before completion. The Restricted changes (approval) list lives in `SKILL.md` because it must be checked before the change, not here.
 

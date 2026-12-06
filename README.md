@@ -1,4 +1,6 @@
-# engineering-guardrails
+# clean-engineering
+
+*Think clearly. Code simply. Engineer responsibly.*
 
 An [Agent Skill](https://github.com/anthropics/skills) (the open `SKILL.md` standard) that enforces engineering discipline across the dev lifecycle — pattern preservation, minimalism (KISS/YAGNI/DRY/SOLID), security review, and context efficiency — to produce the smallest correct, secure, maintainable solution that follows the existing codebase.
 
@@ -6,7 +8,7 @@ It works with any agent that supports the standard — **Claude Code, Cursor, Co
 
 ## About
 
-`engineering-guardrails` is a single, self-contained Agent Skill. When your AI coding agent picks it up, it steers the agent toward the **smallest correct, secure, maintainable change that preserves the existing codebase's deliberate decisions** — because the best code is often the code never written.
+`clean-engineering` is a single, self-contained Agent Skill that guides AI coding agents to behave like pragmatic senior engineers. When your AI coding agent picks it up, it steers the agent toward the **smallest correct, secure, maintainable change that preserves the existing codebase's deliberate decisions** — because the best code is often the code never written.
 
 It fuses two disciplines that run continuously — before implementation, during it, at every major decision, in review, and before completion:
 
@@ -17,7 +19,7 @@ Minimal means the fewest unnecessary concepts, not the fewest lines: no needless
 
 ## Install
 
-Install with the open [`skills`](https://github.com/vercel-labs/skills) CLI:
+The skill is named `clean-engineering`; it is published from the [`imnayakshubham/engineering-guardrails`](https://github.com/imnayakshubham/engineering-guardrails) repository. Install with the open [`skills`](https://github.com/vercel-labs/skills) CLI:
 
 ```bash
 npx skills add imnayakshubham/engineering-guardrails
@@ -39,7 +41,7 @@ It also activates when you ask for the simplest, minimal, or smallest safe chang
 
 ### Intensity levels
 
-The skill runs at three intensities. **`full` is the default.** Switch by asking in plain language (*"use strict guardrails"*, *"guardrails lite"*) — this works in any agent — or, in agents that support skill arguments (such as Claude Code), with `/engineering-guardrails lite|full|strict`. The level applies until you change it; if the agent can't tell which level is active, it uses `full`.
+The skill runs at three intensities. **`full` is the default.** Switch by asking in plain language (*"use clean-engineering strict"*, *"clean-engineering lite"*) — this works in any agent — or, in agents that support skill arguments (such as Claude Code), with `/clean-engineering lite|full|strict`. The level applies until you change it; if the agent can't tell which level is active, it uses `full`.
 
 | Level | Behavior |
 | ----- | -------- |
@@ -56,13 +58,13 @@ Correctness, security, understanding the code before changing it, approval for r
 ├── README.md
 ├── LICENSE
 └── skills/
-    └── engineering-guardrails/
+    └── clean-engineering/
         ├── SKILL.md
         └── references/
             └── checklists.md
 ```
 
-The skill lives in `skills/engineering-guardrails/` with a `SKILL.md` whose `name:` frontmatter matches the folder name. Rules needed before acting — context efficiency and the restricted-changes approval list — live in `SKILL.md`. Detailed supporting material is kept in `references/checklists.md` and loaded section by section only when triggered (progressive disclosure): the security taxonomy before security-sensitive decisions, failure conditions when ambiguity appears, and the completion checklist at the final review of non-trivial changes.
+The skill lives in `skills/clean-engineering/` with a `SKILL.md` whose `name:` frontmatter matches the folder name. Rules needed before acting — context efficiency and the restricted-changes approval list — live in `SKILL.md`. Detailed supporting material is kept in `references/checklists.md` and loaded section by section only when triggered (progressive disclosure): the security taxonomy before security-sensitive decisions, failure conditions when ambiguity appears, and the completion checklist at the final review of non-trivial changes.
 
 ## License
 

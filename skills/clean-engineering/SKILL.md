@@ -1,10 +1,12 @@
 ---
-name: engineering-guardrails
+name: clean-engineering
 description: >-
-  Guardrails that make coding agents work like pragmatic senior engineers:
-  follow existing patterns, make the smallest safe change, fix root causes,
-  write readable code with minimal abstractions and comments, use types and
-  schemas properly, and never trade away security or verification. Use when
+  A practical engineering skill that guides AI coding agents to behave like
+  pragmatic senior engineers: follow reliable existing patterns, make the
+  smallest safe change, fix root causes, write readable code with minimal
+  abstractions and comments, use types and schemas properly, follow existing
+  test and verification conventions, and never trade away correctness or
+  security. Use when
   implementing features, fixing bugs, debugging, refactoring, or reviewing code,
   and for production, architecture, dependency, security-sensitive, or
   type/schema changes in an existing codebase. Also use when the user asks for
@@ -16,7 +18,9 @@ description: >-
 argument-hint: "[lite|full|strict]"
 ---
 
-# engineering-guardrails
+# clean-engineering
+
+*Think clearly. Code simply. Engineer responsibly.*
 
 ## Purpose
 
@@ -167,7 +171,7 @@ After the change, a short summary: `changed: [X] → skipped: [Y], add when [Z].
 
 ## Intensity Levels
 
-Default **full**. The user switches in plain language ("use strict guardrails", "guardrails lite") or, where the agent supports skill arguments, `/engineering-guardrails lite|full|strict`. The level holds until changed; "normal mode" reverts to full. If unsure which level is active, use full.
+Default **full**. The user switches in plain language ("use clean-engineering strict", "clean-engineering lite") or, where the agent supports skill arguments, `/clean-engineering lite|full|strict`. The level holds until changed; "normal mode" reverts to full. If unsure which level is active, use full.
 
 | Level | Behavior |
 | ----- | -------- |
