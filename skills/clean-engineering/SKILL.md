@@ -171,7 +171,7 @@ After the change, a short summary: `changed: [X] → skipped: [Y], add when [Z].
 
 ## Intensity Levels
 
-Default **full**. The user switches in plain language ("use clean-engineering strict", "clean-engineering lite") or, where the agent supports skill arguments, `/clean-engineering lite|full|strict`. The level holds until changed; "normal mode" reverts to full. If unsure which level is active, use full.
+Default **full**. The user switches in plain language ("use strict mode", "switch to lite") or, where the agent supports skill arguments, `/clean-engineering lite|full|strict`. The level holds until changed; "normal mode" reverts to full. If unsure which level is active, use full.
 
 | Level | Behavior |
 | ----- | -------- |

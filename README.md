@@ -2,17 +2,16 @@
 
 *Think clearly. Code simply. Engineer responsibly.*
 
-An [Agent Skill](https://github.com/anthropics/skills) (the open `SKILL.md` standard) that enforces engineering discipline across the dev lifecycle — pattern preservation, minimalism (KISS/YAGNI/DRY/SOLID), security review, and context efficiency — to produce the smallest correct, secure, maintainable solution that follows the existing codebase.
+An [Agent Skill](https://github.com/anthropics/skills) (the open `SKILL.md` standard) that guides AI coding agents to behave like pragmatic senior engineers — following reliable existing patterns and producing the smallest correct, secure, maintainable change.
 
 It works with any agent that supports the standard — **Claude Code, Cursor, Codex**, and more.
 
 ## About
 
-`clean-engineering` is a single, self-contained Agent Skill that guides AI coding agents to behave like pragmatic senior engineers. When your AI coding agent picks it up, it steers the agent toward the **smallest correct, secure, maintainable change that preserves the existing codebase's deliberate decisions** — because the best code is often the code never written.
+`clean-engineering` is a single, self-contained Agent Skill. When your coding agent picks it up, it steers toward the **smallest correct, secure, maintainable change that preserves the existing codebase's deliberate decisions** — because the best code is often the code never written.
 
-It fuses two disciplines that run continuously — before implementation, during it, at every major decision, in review, and before completion:
-
-- **Guardrails** decide *what you may touch* — existing patterns, architecture, security boundaries, and API contracts are protected; new dependencies, abstractions, and architectural changes require explicit approval.
+- **Understand first** — the agent reads the relevant flow, callers, and existing patterns before changing anything, and fixes root causes at the layer that owns the behavior.
+- **Restricted changes need approval** — new dependencies, architecture, schema, API contracts, auth, infrastructure, and build changes are never made without explicit approval.
 - **The solution ladder** decides *how much you build* — question the requirement (YAGNI) → reuse what's in the codebase → stdlib → native platform feature → an already-installed dependency → and only then, the minimum straightforward code. The agent takes the earliest step that *fully* meets the requirement, including correctness, security, and reliability.
 
 Minimal means the fewest unnecessary concepts, not the fewest lines: no needless abstractions, helpers, or indirection, but also no clever one-liners or dropped error handling. Comments are added only when the code can't explain itself, in one short, plain sentence. Where the project uses types or schemas (TypeScript, type hints, Zod, Pydantic, …), the agent reuses them, avoids `any` and type-check bypasses, validates untrusted data at runtime, and runs the type checker — without over-annotating or building elaborate types. The result is readable, boring, single-purpose diffs that follow the codebase's existing patterns, with the smallest safe blast radius, root-cause bug fixes, security that's never simplified away, and one runnable check left behind for non-trivial logic.
@@ -41,7 +40,7 @@ It also activates when you ask for the simplest, minimal, or smallest safe chang
 
 ### Intensity levels
 
-The skill runs at three intensities. **`full` is the default.** Switch by asking in plain language (*"use clean-engineering strict"*, *"clean-engineering lite"*) — this works in any agent — or, in agents that support skill arguments (such as Claude Code), with `/clean-engineering lite|full|strict`. The level applies until you change it; if the agent can't tell which level is active, it uses `full`.
+The skill runs at three intensities. **`full` is the default.** Switch by asking in plain language (*"use strict mode"*, *"switch to lite"*) — this works in any agent — or, in agents that support skill arguments (such as Claude Code), with `/clean-engineering lite|full|strict`. The level applies until you change it; if the agent can't tell which level is active, it uses `full`.
 
 | Level | Behavior |
 | ----- | -------- |
