@@ -11,9 +11,9 @@ It works with any agent that supports the standard — **Claude Code, Cursor, Co
 It fuses two disciplines that run continuously — before implementation, during it, at every major decision, in review, and before completion:
 
 - **Guardrails** decide *what you may touch* — existing patterns, architecture, security boundaries, and API contracts are protected; new dependencies, abstractions, and architectural changes require explicit approval.
-- **The laziness ladder** decides *how much you build* — question the requirement (YAGNI) → reuse what's in the codebase → stdlib → native platform feature → an already-installed dependency → one line → and only then, the minimum new code.
+- **The solution ladder** decides *how much you build* — question the requirement (YAGNI) → reuse what's in the codebase → stdlib → native platform feature → an already-installed dependency → and only then, the minimum straightforward code. The agent takes the earliest step that *fully* meets the requirement, including correctness, security, and reliability.
 
-The result is boring, single-purpose diffs with the smallest safe blast radius, root-cause bug fixes, security that's never simplified away, and one runnable check left behind for non-trivial logic.
+Minimal means the fewest unnecessary concepts, not the fewest lines: no needless abstractions, helpers, or indirection, but also no clever one-liners or dropped error handling. Comments are added only when the code can't explain itself, in one short, plain sentence. Where the project uses types or schemas (TypeScript, type hints, Zod, Pydantic, …), the agent reuses them, avoids `any` and type-check bypasses, validates untrusted data at runtime, and runs the type checker — without over-annotating or building elaborate types. The result is readable, boring, single-purpose diffs that follow the codebase's existing patterns, with the smallest safe blast radius, root-cause bug fixes, security that's never simplified away, and one runnable check left behind for non-trivial logic.
 
 ## Install
 
@@ -39,15 +39,15 @@ It also activates when you signal intent with phrases like *"be lazy"*, *"simple
 
 ### Intensity levels
 
-The skill runs at three intensities. **`full` is the default**; switch at any time with `/engineering-guardrails lite|full|strict`. The level persists until you change it or the session ends.
+The skill runs at three intensities. **`full` is the default.** Switch by asking in plain language (*"use strict guardrails"*, *"guardrails lite"*) — this works in any agent — or, in agents that support skill arguments (such as Claude Code), with `/engineering-guardrails lite|full|strict`. The level applies until you change it; if the agent can't tell which level is active, it uses `full`.
 
 | Level | Behavior |
 | ----- | -------- |
-| **lite** | Builds what's asked and names the lazier alternative in one line — you pick. Full security rules still apply. |
-| **full** | Everything in the skill: requirement analysis, pattern discovery, the ladder, verification floor, and output discipline. *(default)* |
-| **strict** | Production-critical work: always stop-and-ask on any ambiguity, always produce the minimal-vs-optimized comparison, always consult the detailed checklists before completion. |
+| **lite** | Less ceremony and reporting, same safeguards. Builds what's asked and names the lazier alternative in one line — you pick. No written pattern notes or minimal-vs-optimized comparisons; the briefest summary. |
+| **full** | The complete default workflow: requirement analysis, pattern discovery, the ladder, verification floor, and output discipline. *(default)* |
+| **strict** | Critical changes; adds review and approval discipline. Stops and asks on any ambiguity that materially affects the implementation (trivial details with an obvious safe answer may still be defaulted and flagged), a minimal-vs-optimized comparison for every significant decision, explicit confirmation for every restricted change, and all detailed checklists before completion. |
 
-Security rules, full comprehension of what the change touches, and the verification floor are **never** relaxed at any level.
+Correctness, security, understanding the code before changing it, approval for restricted changes (dependencies, schema, API contracts, auth, architecture, …), and the verification floor are **never** relaxed at any level.
 
 ## Repo structure
 
@@ -62,7 +62,7 @@ Security rules, full comprehension of what the change touches, and the verificat
             └── checklists.md
 ```
 
-The skill lives in `skills/engineering-guardrails/` with a `SKILL.md` whose `name:` frontmatter matches the folder name. Heavy reference material — the security taxonomy, approval list, and completion checklists — is kept in `references/checklists.md` and loaded by the agent only when needed (progressive disclosure).
+The skill lives in `skills/engineering-guardrails/` with a `SKILL.md` whose `name:` frontmatter matches the folder name. Rules needed before acting — context efficiency and the restricted-changes approval list — live in `SKILL.md`. Detailed supporting material is kept in `references/checklists.md` and loaded section by section only when triggered (progressive disclosure): the security taxonomy before security-sensitive decisions, failure conditions when ambiguity appears, and the completion checklist at the final review of non-trivial changes.
 
 ## License
 

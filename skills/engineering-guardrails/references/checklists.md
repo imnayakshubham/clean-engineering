@@ -1,12 +1,12 @@
 # engineering-guardrails — Detailed Checklists
 
-Load and apply these before major decisions, during implementation, before security review, and before completion. At **strict** intensity, consulting this file before completion is mandatory.
+Supporting checklists for `SKILL.md`. Load only the section its trigger calls for (see "When to load references" in `SKILL.md`); at **strict** intensity, load all sections before completion. The Restricted changes (approval) list lives in `SKILL.md` because it must be checked before the change, not here.
 
 ---
 
 ## Security Validation
 
-Every implementation must be evaluated for:
+Load before any security-sensitive decision. Evaluate the change for:
 
 **Input Security** — validation, sanitization, type safety, boundary checking.
 
@@ -19,63 +19,6 @@ Every implementation must be evaluated for:
 **Operational Security** — stack trace leakage, error leakage, environment handling, production configuration safety.
 
 If security assumptions exist: stop, document assumptions, request clarification. Security is always high stakes — never default-and-flag.
-
----
-
-## Changes Requiring Explicit Approval
-
-Do not perform these without explicit approval:
-
-- architectural changes
-- dependency additions
-- framework migrations
-- database schema changes
-- API contract changes
-- authentication / authorization changes
-- infrastructure changes
-- build-system changes
-- large refactors
-- cross-package reorganizations
-
-For architectural, dependency, or performance decisions, produce the Phase 3 minimal-vs-optimized comparison before requesting approval.
-
----
-
-## Before You Change Code
-
-Ask before every significant change — if it adds anything unnecessary, simplify, remove, or ask for clarification:
-
-- Have I traced the full flow — every file the change touches — before choosing a solution? (Rule 5)
-- For a bug fix: have I found the root cause and checked every caller of what I'm about to touch, not just the reported path?
-- Have I climbed the ladder — skip it (YAGNI) → reuse from this codebase → stdlib → native platform feature → installed dependency → one line → minimum code?
-- Can this be solved with fewer lines, fewer files, or existing code?
-- Can this be solved without new abstraction, optimization, or configuration?
-- Am I solving today's problem only — not a speculative future one?
-- Am I preserving existing patterns and the smallest safe blast radius?
-- Is this diff single-purpose — no feature+refactor, fix+cleanup, or behavior+formatting mixing? (Rule 7)
-- Does this add unnecessary files, layers, abstractions, dependencies, or complexity?
-- Is it secure? Is it production-ready?
-
----
-
-## Token / Context Efficiency Rules
-
-Context is working memory, not storage.
-
-**Must:** read only necessary files; read only necessary symbols; summarize findings; reuse summaries; keep context focused; compress previous conclusions; avoid repeated explanations and analysis.
-
-**Must Not:** scan entire repositories; read unrelated files; repeat previous context; generate unnecessary plans, alternatives, or verbose explanations; perform exhaustive searches.
-
-### Context Budget
-
-Allocate context approximately:
-
-- 20% requirements
-- 30% pattern discovery
-- 30% implementation
-- 20% validation
-
-When context grows: compress findings, summarize decisions, remove irrelevant context, preserve only critical facts.
 
 ---
 
@@ -94,36 +37,37 @@ Stop immediately and ask if any of these are **high stakes** (production behavio
 
 Ask questions. Wait.
 
-If the ambiguity is genuinely **low stakes** (naming, local structure, reversible choices with an obvious default): proceed with the sensible default and flag the assumption in the same response (Rule 1). At **strict** intensity, always stop and ask — no default-and-flag.
+If the ambiguity is genuinely **low stakes** (naming, local structure, reversible choices with an obvious default): proceed with the sensible default and flag the assumption in the same response (Rule 1). At **strict** intensity, stop and ask on any ambiguity that materially affects the implementation; only trivial details with an obvious safe answer may be defaulted and flagged.
 
 ---
 
 ## Completion Checklist
 
-Verify before declaring the change done.
+Run during the final review of any non-trivial change. Any "no" means simplify, fix, or ask before declaring done.
 
-### Correctness & quality
+### Correctness & security
 
-- requirements satisfied; behavior is correct, including edge cases
-- bug fixes address the root cause; sibling callers verified
-- readable, maintainable, and testable; tests pass
-- verification floor met: non-trivial logic leaves one runnable check behind, in the codebase's existing test convention (trivial one-liners exempt)
-- error handling and API design are consistent with the codebase
-- dependency hygiene respected; production-ready
+- Requirements satisfied, including realistic edge cases? Existing behavior preserved unless the requirement changes it?
+- Root cause fixed at the owning layer; relevant callers and execution paths checked (Rule 5)?
+- Security boundaries and input validation preserved; no known vulnerability introduced or propagated (Security Validation, when triggered)?
+- Meaningful error handling preserved, with no redundant defensive code added?
 
-### Minimalism & consistency
+### Code quality
 
-- scope unchanged; no overengineering introduced
-- existing patterns and architecture preserved
-- KISS / YAGNI / DRY satisfied; SOLID respected
-- no unnecessary files, abstractions, dependencies, or complexity
-- smallest safe blast radius; any added complexity is justified
-- diff is boring and single-purpose (Rule 7); unrelated cleanup deferred and flagged as follow-ups
-- deliberate simplifications with a known ceiling carry a `guardrail:` comment naming the ceiling and upgrade path
-- encountered defects were flagged (match / fix in scope / follow-up), not silently copied or silently rewritten
+- Existing project patterns and utilities followed (Rule 2)?
+- Simplest maintainable implementation — no more complicated than the requirement?
+- No unnecessary abstractions, helpers, nested functions, indirection, or decomposition?
+- Self-explanatory names and straightforward logic, with no clever compression to save lines?
+- No unnecessary dependencies or configuration?
+- Existing types and schemas reused; inputs and outputs typed where needed; no unnecessary `any`, unsafe casts, or type suppressions (Phase 5 Types and schemas)?
+- Untrusted external data validated at runtime, with types and schemas kept consistent?
+- No unnecessary comments; any necessary comment short, plain, and only what's needed (Phase 5 Comments)?
 
-### Security
+### Scope & verification
 
-- security reviewed; no known vulnerability introduced or propagated
+- No unrelated refactoring, files, or changes; diff single-purpose (Rule 7)?
+- Restricted changes approved before implementation; encountered defects handled per Rule 2?
+- Meaningful checks — including the type checker when relevant — actually executed, with real results or limitations reported (Phase 6)?
+- Final diff reviewed?
 
-**Done means:** correct, minimal, secure, maintainable, consistent, production-ready, easy to understand, easy to modify, easy to test, and hard to misuse.
+**Done means:** correct, secure, minimal, readable, consistent with the codebase, easy to modify and test, and hard to misuse.
