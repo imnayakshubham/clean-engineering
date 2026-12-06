@@ -33,9 +33,9 @@ The CLI auto-detects whichever agents you have installed and places the skill in
 
 ## Usage
 
-Once installed, **no configuration is needed** — the skill loads automatically whenever the agent detects the work is relevant: writing, modifying, refactoring, debugging, reviewing, or extending code, especially in existing or production systems and whenever architectural, abstraction, dependency, optimization, or security decisions are involved.
+Once installed, **no configuration is needed** — the skill loads automatically when the agent is implementing features, fixing bugs, debugging, refactoring, or reviewing code — especially production, architecture, dependency, security-sensitive, or type/schema changes in an existing codebase.
 
-It also activates when you signal intent with phrases like *"be lazy"*, *"simplest solution"*, *"minimal solution"*, *"yagni"*, *"do less"*, or when you complain about over-engineering, bloat, boilerplate, or unnecessary dependencies.
+It also activates when you ask for the simplest, minimal, or smallest safe change (*"be lazy"*, *"yagni"*, *"do less"*, *"no new dependency"*) or complain about over-engineering, unnecessary abstractions, bloat, or boilerplate. It is not meant for pure explanations, tutorials, or conceptual questions where no code is written, changed, or reviewed.
 
 ### Intensity levels
 
@@ -44,7 +44,7 @@ The skill runs at three intensities. **`full` is the default.** Switch by asking
 | Level | Behavior |
 | ----- | -------- |
 | **lite** | Less ceremony and reporting, same safeguards. Builds what's asked and names the lazier alternative in one line — you pick. No written pattern notes or minimal-vs-optimized comparisons; the briefest summary. |
-| **full** | The complete default workflow: requirement analysis, pattern discovery, the ladder, verification floor, and output discipline. *(default)* |
+| **full** | The complete default workflow: requirement analysis, pattern discovery, the ladder, implementation rules, and the verification floor. *(default)* |
 | **strict** | Critical changes; adds review and approval discipline. Stops and asks on any ambiguity that materially affects the implementation (trivial details with an obvious safe answer may still be defaulted and flagged), a minimal-vs-optimized comparison for every significant decision, explicit confirmation for every restricted change, and all detailed checklists before completion. |
 
 Correctness, security, understanding the code before changing it, approval for restricted changes (dependencies, schema, API contracts, auth, architecture, …), and the verification floor are **never** relaxed at any level.

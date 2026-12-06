@@ -48,7 +48,7 @@ Run during the final review of any non-trivial change. Any "no" means simplify, 
 ### Correctness & security
 
 - Requirements satisfied, including realistic edge cases? Existing behavior preserved unless the requirement changes it?
-- Root cause fixed at the owning layer; relevant callers and execution paths checked (Rule 5)?
+- Root cause fixed at the owning layer; relevant callers and execution paths checked (Rule 3)?
 - Security boundaries and input validation preserved; no known vulnerability introduced or propagated (Security Validation, when triggered)?
 - Meaningful error handling preserved, with no redundant defensive code added?
 
@@ -59,15 +59,12 @@ Run during the final review of any non-trivial change. Any "no" means simplify, 
 - No unnecessary abstractions, helpers, nested functions, indirection, or decomposition?
 - Self-explanatory names and straightforward logic, with no clever compression to save lines?
 - No unnecessary dependencies or configuration?
-- Existing types and schemas reused; inputs and outputs typed where needed; no unnecessary `any`, unsafe casts, or type suppressions (Phase 5 Types and schemas)?
-- Untrusted external data validated at runtime, with types and schemas kept consistent?
-- No unnecessary comments; any necessary comment short, plain, and only what's needed (Phase 5 Comments)?
+- Types and schemas reused and consistent; inputs and outputs typed where needed; no unnecessary `any`, unsafe casts, or suppressions; untrusted data validated at runtime (Phase 4 Types and schemas)?
+- No unnecessary comments; any necessary comment short, plain, and only what's needed (Phase 4 Comments)?
 
 ### Scope & verification
 
-- No unrelated refactoring, files, or changes; diff single-purpose (Rule 7)?
+- No unrelated refactoring, files, or changes; diff single-purpose (Rule 5)?
 - Restricted changes approved before implementation; encountered defects handled per Rule 2?
-- Meaningful checks — including the type checker when relevant — actually executed, with real results or limitations reported (Phase 6)?
+- Meaningful checks — including the type checker when relevant — actually executed, with real results or limitations reported (Phase 5)?
 - Final diff reviewed?
-
-**Done means:** correct, secure, minimal, readable, consistent with the codebase, easy to modify and test, and hard to misuse.
