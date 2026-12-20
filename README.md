@@ -4,14 +4,17 @@
 
 An [Agent Skill](https://github.com/anthropics/skills) (the open `SKILL.md` standard) that guides AI coding agents to behave like pragmatic senior engineers — following reliable existing patterns and producing the smallest correct, secure, maintainable change.
 
-It works with any agent that supports the standard — **Claude Code, Cursor, Codex**, and more.
+It uses the open Agent Skills format, which **Claude Code, Cursor, Codex**, and other agents read. It isn't tied to a language or framework: the rules are the same everywhere, and the agent follows the idioms of whatever stack it's in. It steers decisions; it doesn't guarantee perfect code.
 
 ## About
 
 `clean-engineering` is a single, self-contained Agent Skill. When your coding agent picks it up, it steers toward the **smallest correct, secure, maintainable change that preserves the existing codebase's deliberate decisions** — because the best code is often the code never written.
 
 - **Understand first** — the agent reads the relevant flow, callers, and existing patterns before changing anything, and fixes root causes at the layer that owns the behavior.
-- **Restricted changes need approval** — new dependencies, tools or third-party services, architecture, schema, API contracts, auth, infrastructure, and build changes are never made without explicit approval.
+- **Restricted changes need approval** — adding, removing, or changing the version of a dependency, new tools or third-party services, destructive operations, architecture, schema, API contracts, auth, infrastructure, and build changes are never made without explicit approval.
+- **Done means it works** — no placeholders, mock data, or hardcoded results passed off as finished, no tests deleted or weakened to get a pass, and no claim that something works unless it was actually run. If something couldn't be finished, the agent says so.
+- **It stays on task** — it keeps following your instructions and the project's rules files, uses only APIs that exist in the installed version, removes code its change made dead, and leaves unrelated code alone.
+- **No copy-paste functions** — it looks for an existing function before writing a new one, and writes one function with a parameter instead of several near-identical copies. Names say what the code actually does.
 - **It asks before deciding for you** — when the agent sees a better approach, it says what the alternative is, why it may be better, and what the trade-offs are, then gives a recommendation and waits. Small details with an obvious default don't interrupt you.
 - **Official patterns fill the gaps** — the existing codebase comes first; where it has no pattern, the agent follows the official conventions and docs of the language, framework, or library instead of inventing its own.
 - **Everything reads like a person wrote it** — code, names, comments, docs, commit messages, and explanations are clear, short, and conversational, with no robotic or filler wording.
@@ -33,7 +36,7 @@ Add `-g` to install globally (for all your projects) instead of just the current
 npx skills add imnayakshubham/clean-engineering -g
 ```
 
-The CLI auto-detects whichever agents you have installed and places the skill in the right folder for each (`.claude/skills/`, `.cursor/skills/`, `.codex/skills/`, …).
+The CLI auto-detects whichever agents you have installed and places the skill in the right folder for each (`.claude/skills/`, `.cursor/skills/`, `.codex/skills/`, …). If your agent isn't covered by the CLI, copy the `skills/clean-engineering/` folder into its skills folder.
 
 ## Usage
 

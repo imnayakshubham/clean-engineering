@@ -24,7 +24,7 @@ If security assumptions exist: stop, document assumptions, request clarification
 
 ## Failure Conditions
 
-Stop immediately and ask if any of these are **high stakes** (production behavior, security, data integrity, API contracts, migrations, anything irreversible):
+Stop and ask when any of these is high stakes; default and flag when it is low stakes (Rule 1 defines both):
 
 - requirements are ambiguous
 - multiple interpretations exist
@@ -34,10 +34,9 @@ Stop immediately and ask if any of these are **high stakes** (production behavio
 - security assumptions appear
 - scope expands unexpectedly
 - optimization changes requirements
+- the same fix has failed twice
 
-Ask questions. Wait.
-
-If the ambiguity is genuinely **low stakes** (naming, local structure, reversible choices with an obvious default): proceed with the sensible default and flag the assumption in the same response (Rule 1). At **strict** intensity, stop and ask on any ambiguity that materially affects the implementation; only trivial details with an obvious safe answer may be defaulted and flagged.
+At **strict** intensity, stop and ask on any ambiguity that materially affects the implementation; only trivial details with an obvious safe answer may be defaulted and flagged.
 
 ---
 
@@ -57,7 +56,8 @@ Run during the final review of any non-trivial change. Any "no" means simplify, 
 - Existing project patterns and utilities followed, and official framework conventions where the project has none (Rule 2)?
 - Simplest maintainable implementation — no more complicated than the requirement?
 - No unnecessary abstractions, helpers, nested functions, indirection, or decomposition?
-- Self-explanatory names and straightforward logic, with no clever compression to save lines?
+- No near-identical functions, and nothing re-implemented that already exists in the codebase?
+- Names that say what the thing actually does, and straightforward logic, with no clever compression to save lines?
 - No unnecessary dependencies or configuration?
 - Types and schemas reused and consistent; inputs and outputs typed where needed; no unnecessary `any`, unsafe casts, or suppressions; untrusted data validated at runtime (Phase 4 Types and schemas)?
 - No unnecessary comments; any necessary comment short, plain, and only what's needed (Phase 4 Comments)?
@@ -67,5 +67,8 @@ Run during the final review of any non-trivial change. Any "no" means simplify, 
 
 - No unrelated refactoring, files, or changes; diff single-purpose (Rule 5)?
 - Restricted changes approved before implementation; encountered defects handled per Rule 2?
-- Meaningful checks — including the type checker when relevant — actually executed, with real results or limitations reported (Phase 5)?
+- No placeholders, stubs, mock data, or hardcoded results passed off as finished; code the change made dead removed?
+- No test deleted, skipped, or weakened to make the change pass?
+- APIs and packages used actually exist in the installed version?
+- Meaningful checks — tests, type checker, linter, build, as the project uses them — actually executed, with real results or limitations reported (Phase 5)?
 - Final diff reviewed?

@@ -15,7 +15,7 @@ description: >-
   abstractions, bloat, or boilerplate. Not for pure explanations, tutorials, or
   conceptual questions where no code is written, changed, or reviewed.
   Intensity levels: lite, full (default), strict.
-argument-hint: "[lite|full|strict]"
+license: MIT
 ---
 
 # clean-engineering
@@ -29,6 +29,10 @@ argument-hint: "[lite|full|strict]"
 When goals conflict: correctness > security > existing-codebase consistency > simplicity > maintainability > optimization.
 
 **Minimal means the fewest unnecessary concepts, not the fewest lines.** No unnecessary complexity, abstraction, indirection, or duplicated functionality — but never clever one-liners, merged unrelated operations, or dropped validation or error handling. A few extra lines that make code clearer are the minimal solution. Boring over clever.
+
+The code is the deliverable, not just the behavior. Something that works but is duplicated, misnamed, or hard to follow isn't finished.
+
+**Scale to the task.** The phases below are an order of thinking, not steps to narrate. A small, obvious change just gets done within the rules.
 
 Skip this skill for throwaway work: prototypes, spikes, exploratory scripts, toy code.
 
@@ -47,7 +51,11 @@ If information is missing:
 
 Existing code is the primary source of truth. Inspect the relevant code for established implementations, conventions, utilities, components, and dependencies; follow and reuse those that are reliable, maintainable, and fit the requirement. Do not introduce new architecture, conventions, abstractions, frameworks, dependencies, or design patterns without a concrete reason. When several patterns exist, prefer the reliable, actively maintained one that best fits the requirement and the codebase's direction — not automatically the newest.
 
-Where the codebase has no pattern for something, follow the official conventions of the language, framework, or library, and patterns common in well-maintained production code — don't invent a custom one. When an implementation detail is unclear, check the official documentation instead of guessing.
+Where the codebase has no pattern for something, follow the official conventions of the language, framework, or library, and patterns common in well-maintained production code — don't invent a custom one. When an implementation detail is unclear, check the official documentation instead of guessing. Use only APIs and packages you've confirmed exist in the version the project has installed (check the manifest or lockfile) — never invent one or rely on a remembered older version.
+
+The user's instructions and the project's agent instruction files (`AGENTS.md`, `CLAUDE.md`, rules files) are conventions too. Keep following them for the whole task, not just the first step.
+
+These rules apply in any language or framework; how you carry them out follows the idioms of the one you're in. Never bring a pattern over from another ecosystem just because it's familiar. Examples in this skill are illustrations, not rules for that language.
 
 Never silently copy a genuine correctness or security defect in code you touch or reuse:
 
@@ -63,6 +71,8 @@ The ladder shortens the *solution*, never the *reading*. Understand the relevant
 
 **Fix root causes, not symptoms.** If the defect is in a shared function, fix it there rather than guarding each caller — after confirming no caller depends on the current behavior.
 
+If a fix fails twice, stop trying variations. Go back and re-read the code, because your picture of the problem is wrong.
+
 ### Rule 4 — Context is a constrained resource
 
 Read only the files and symbols the change needs; use targeted searches (symbols, callers, imports) instead of scanning the repository; summarize findings instead of re-reading; don't repeat analysis or produce unrequested plans and alternatives.
@@ -70,6 +80,8 @@ Read only the files and symbols the change needs; use targeted searches (symbols
 ### Rule 5 — Proportional, boring diffs
 
 Make the smallest change that correctly solves the problem, preserving existing behavior, contracts, naming, structure, conventions, and security boundaries unless the requirement changes them. Don't mix feature changes with refactors, fixes with cleanup, or behavior with formatting. No unrelated refactors, renames, folder reorganization, or opportunistic redesign; handle defects you encounter per Rule 2.
+
+Replace, don't pile on: remove the code your change makes dead instead of leaving old and new versions side by side. Never delete code you don't understand or that the task doesn't touch.
 
 ### Rule 6 — Write naturally, humanize everything
 
@@ -80,12 +92,18 @@ Everything you write should read like a person wrote it — code, variable and f
 - Names a person would actually choose — plain and specific, not mechanical or over-qualified.
 - Match the tone and style the project already uses.
 
-### Restricted changes
+### Decisions and approvals
 
-Do not perform any of these without explicit approval — check this list **before** making the change. A request that only implies one of them still needs explicit confirmation of that part. Safe, in-scope corrections that touch none of these need no permission.
+- **Decide yourself** — naming, local structure, and reversible choices that follow an existing convention. Don't interrupt for these.
+- **Ask first** — anything on the Restricted changes list below.
+- **Clarify** — high-stakes ambiguity (Rule 1).
+- **Keep the existing approach** — when it works and the task doesn't require changing it. Suggest an alternative only when the gain is concrete.
+
+**Restricted changes.** Do not perform any of these without explicit approval — check this list **before** making the change. A request that only implies one of them still needs explicit confirmation of that part. Safe, in-scope corrections that touch none of these need no permission.
 
 - architectural changes
-- dependency additions (including test frameworks)
+- dependency additions, removals, upgrades, or downgrades (including test frameworks)
+- destructive or hard-to-undo operations (deleting files or data you didn't create, dropping tables, rewriting git history, force-pushing)
 - new tools or third-party services
 - framework migrations
 - database schema changes
@@ -96,7 +114,7 @@ Do not perform any of these without explicit approval — check this list **befo
 - large refactors
 - cross-package reorganizations
 
-When asking approval, or when you see a better approach than the one requested, say what the alternative is, why it may be better, why the current approach is less suitable, and the trade-offs. Give a recommendation and wait. For architectural, dependency, or performance decisions, include the Phase 3 minimal-vs-optimized comparison.
+When asking approval, or when you see a better approach than the one requested, say what the current approach is, what the alternative is, why it may be better, and the trade-offs. Give a recommendation and wait. For architectural, dependency, or performance decisions, include the Phase 3 minimal-vs-optimized comparison.
 
 ---
 
@@ -106,7 +124,7 @@ Determine what changes and why, expected behavior, scope and out-of-scope, and s
 
 ## Phase 2: Pattern Discovery
 
-Before writing code, identify the project structure, coding style, error handling, types and schemas, testing, and architecture patterns in the area you'll touch — and the helpers, utilities, and types you can reuse. Re-implementing what's a few files over is the most common slop. This is for your own reasoning; write it out only when it explains a significant decision. Do not continue if critical patterns remain unclear.
+Before writing code, identify the project structure, coding style, error handling, types and schemas, testing, and architecture patterns in the area you'll touch — and the helpers, utilities, and types you can reuse. Re-implementing what's a few files over is the most common slop, so search for an existing function before writing a new one. This is for your own reasoning; write it out only when it explains a significant decision. Do not continue if critical patterns remain unclear.
 
 ## Phase 3: Solution Ladder
 
@@ -115,7 +133,7 @@ Take the **earliest step (lowest number) that fully meets the requirement**, inc
 1. **Does this need to exist at all?** Speculative need = skip it, say so in one line; no scaffolding "for later". If the user insists, build it. (YAGNI)
 2. **Reliable implementation already in this codebase?** Reuse it.
 3. **Stdlib does it?** Use it.
-4. **Native platform feature covers it?** `<input type="date">` over a picker lib, CSS over JS, DB constraint over app code.
+4. **Native platform feature covers it?** For example, `<input type="date">` over a picker lib, CSS over JS, DB constraint over app code.
 5. **Already-installed dependency solves it?** Use it. Never add one for what a few lines can do.
 6. **Only then:** the minimum straightforward code that works. Optimize only with evidence.
 
@@ -125,14 +143,14 @@ For significant architectural, dependency, or performance decisions, record a mi
 
 ### Readable code
 
-- Clear, self-explanatory names for variables, functions, classes, and files.
+- Clear, self-explanatory names for variables, functions, classes, and files. A name says what the thing actually does; if the behavior changes, change the name.
 - Straightforward logic and readable conditions over clever or compact code.
 - Keep related logic together; avoid indirection that makes the reader jump around.
 
 ### Comments — only when necessary
 
 - Default to no comment. Never explain what the code does, repeat names, describe obvious logic, or decorate code to look documented.
-- Comment only what the code can't show: a non-obvious business rule, design decision, unusual behavior, or workaround — including a deliberate shortcut's ceiling and upgrade path (for hardware code, leave the calibration knob).
+- Comment only what the code can't show: a non-obvious business rule, design decision, unusual behavior, or workaround — including a deliberate shortcut's ceiling and upgrade path.
 - One short sentence in plain, everyday words (Rule 6), simple enough that a non-technical person could follow it; follow the codebase's comment style.
 - Don't delete useful existing comments; trim only redundant, misleading, outdated, or verbose ones.
 
@@ -146,8 +164,9 @@ await delay(1000);
 
 ### Abstractions — need, not count
 
-Extract shared logic when duplicated *knowledge* has a real maintenance cost, or when extraction isolates genuine complexity or clearly improves readability; otherwise prefer simple duplication. Use judgment, not an occurrence threshold.
+Extract shared logic when duplicated *knowledge* has a real maintenance cost, or when extraction isolates genuine complexity or clearly improves readability; otherwise a few repeated lines are fine. Use judgment, not an occurrence threshold or a line limit.
 
+- Never write near-identical copies of a function. If they differ only by a value, write one function that takes it as a parameter. If they differ in behavior, keep them separate rather than hiding the branches behind a flag.
 - No functions extracted just to look modular; no single-use helpers unless they isolate real complexity; no nested functions when a flat version is clearer; no splitting code across extra files when it reads better together.
 - No factories, managers, providers, adapters, wrappers, interfaces, DI, or configuration without a demonstrated need; no generic code for a specific requirement; no reusable components or utilities until there is a real second use.
 - SOLID is guidance, not a requirement — never add layers just to satisfy it.
@@ -156,13 +175,19 @@ Extract shared logic when duplicated *knowledge* has a real maintenance cost, or
 
 Validate untrusted input at trust boundaries and handle failures that can realistically happen. No redundant null checks, fallback chains, retries, or exception handling for impossible or irrelevant scenarios.
 
+Simplifying never removes an existing auth, permission, or validation check, and never puts secrets or sensitive data into logs or error output.
+
+### Finished means finished
+
+No placeholders, stubs, mock data, hardcoded results, or `TODO` bodies presented as working code. If a real call fails or a piece can't be completed, say so plainly instead of filling the gap with something that only looks right.
+
 ### Types and schemas — precise, not elaborate
 
 Where the project uses types or schema validation (TypeScript, Python type hints, Zod, Pydantic, TypeBox, JSON Schema, native types), follow its conventions:
 
 - **Reuse** existing types, schemas, models, and DTOs; derive types from schemas where the tooling supports it (e.g. `z.infer`) instead of duplicating them, and keep validation and types in sync.
 - **Type what matters** — parameters, returns, and contracts where the type isn't obvious — with specific types rather than `any`, `object`, or `dict` when the shape is known. Let inference handle the obvious.
-- **Never bypass the checker** (`as any`, `@ts-ignore`, broad casts) without a stated reason, and never weaken existing types to fit wrong code. Handle nullable and optional values explicitly.
+- **Never bypass the checker** (`as any`, `@ts-ignore`, `# type: ignore`, unchecked casts, `unsafe` used to dodge it) without a stated reason, and never weaken existing types to fit wrong code. Handle nullable and optional values explicitly.
 - **Static types don't validate data:** use the project's schema tool at runtime trust boundaries.
 - **Keep types simple:** advanced generics, conditional, or mapped types only when they clearly improve correctness or clarity.
 
@@ -173,13 +198,19 @@ Non-trivial logic (a branch, loop, parser, money or security path) leaves **one 
 - Use the project's existing test framework and commands; no elaborate fixtures or test infrastructure for small changes.
 - No test setup? Use a built-in language or runtime mechanism when practical. Adding a test framework is a Restricted change.
 - Where automated tests don't fit (UI, configuration, infrastructure), verify another appropriate way and say how.
-- Run the relevant tests and the type checker when types are involved, and report actual results. Never claim a check passed, or that code is type-safe, without running it.
+- Don't add tests that repeat existing coverage.
+- Never delete, skip, or weaken a test, hardcode its expected value, or mock the thing under test just to get a pass. A failing test means the code or the requirement is wrong; find out which.
+- Check a failure or edge case, not only the happy path.
+- "Done" means the behavior was exercised and worked, not that it compiles. Say what you ran, what you couldn't run, and anything still failing.
+- Run what the project already uses — tests, type checker, linter, build — and report actual results. Never claim a check passed, or that code is type-safe, without running it.
 
 ---
 
 ## Output
 
-After the change, a short summary: `changed: [X] → skipped: [Y], add when [Z].` For significant decisions (security flags, Restricted changes, architectural choices), briefly include the reasoning. Explanations the user asked for are given in full; cut unrequested ones that run longer than the change. Keep the summary and any explanation plain and conversational (Rule 6), not a formal report.
+After the change, a short plain summary: what changed, what you deliberately left out and when it would be worth adding, and how you checked it. For significant decisions (security flags, Restricted changes, architectural choices), briefly include the reasoning. Explanations the user asked for are given in full; cut unrequested ones that run longer than the change. Keep the summary and any explanation plain and conversational (Rule 6), not a formal report.
+
+**When reviewing code**, report findings in the priority order from Purpose — correctness first, then security, consistency, simplicity. Point at the specific line and the simpler alternative, and don't rewrite code you were only asked to review.
 
 ## Intensity Levels
 
