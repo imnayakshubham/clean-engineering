@@ -69,7 +69,7 @@ Correctness, security, understanding the code before changing it, approval for r
             └── checklists.md
 ```
 
-The skill lives in `skills/clean-engineering/` with a `SKILL.md` whose `name:` frontmatter matches the folder name. Rules needed before acting — context efficiency, natural writing, and the restricted-changes approval list — live in `SKILL.md`. Detailed supporting material is kept in `references/checklists.md` and loaded section by section only when triggered (progressive disclosure): the security taxonomy before security-sensitive decisions, failure conditions when ambiguity appears, and the completion checklist at the final review of non-trivial changes.
+The skill lives in `skills/clean-engineering/` with a `SKILL.md` whose `name:` frontmatter matches the folder name. Rules needed before acting — context efficiency, natural writing, and the restricted-changes approval list — live in `SKILL.md`. Detailed supporting material is kept in `references/checklists.md` and loaded section by section only when triggered (progressive disclosure): the security taxonomy before security-sensitive decisions, failure conditions when ambiguity appears, the architecture checklist when a change crosses module boundaries, the frontend and accessibility checklist when it touches UI, the backend and APIs checklist when it touches server code, the performance checklist on hot paths, and the completion checklist at the final review of non-trivial changes.
 
 ## License
 

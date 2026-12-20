@@ -40,6 +40,69 @@ At **strict** intensity, stop and ask on any ambiguity that materially affects t
 
 ---
 
+## Architecture
+
+Load when a change crosses a module or service boundary, adds a new module, or is a Restricted architectural change.
+
+- Which module owns this behavior, and is the change going there rather than into a caller?
+- What is each touched module responsible for? Does the change keep that, or blur it?
+- Which way do dependencies point today? Does the change add one going the wrong way, or a cycle?
+- Who owns this data — which module is allowed to write it? Is anything else now writing it directly?
+- Is any new shared or global state introduced? Could it be passed in instead?
+- Where does the transaction start and end? Can a failure halfway leave data half-written?
+- For calls to an external service: what happens on timeout, failure, or a retry that runs twice?
+- Does the change follow the existing domain boundaries, or reach across them for convenience?
+
+Describe the boundary you found in a sentence before changing anything near it. If you can't, keep reading (Rule 3). Moving a boundary is a Restricted change.
+
+---
+
+## Frontend and accessibility
+
+Load when a change touches UI. Follow the platform's own equivalents outside the web.
+
+- Native elements first (`button`, `a`, `label`, `input`) before a `div` with handlers; headings and landmarks in order.
+- Everything works by keyboard, in a sensible tab order, with a visible focus indicator.
+- Focus goes somewhere sensible after a dialog opens or closes, or content changes.
+- Every input has a label; validation errors are in text, tied to the field, and announced — not shown by color alone.
+- Images and icon-only buttons have text alternatives.
+- Text and controls meet the project's contrast standard (WCAG AA if it has none).
+- ARIA only where a native element can't do the job; never to patch the wrong element.
+- No avoidable re-renders or layout shift from the change; long lists and large assets handled the way the project already handles them.
+
+---
+
+## Backend and APIs
+
+Load when a change touches server code: endpoints, data access, background jobs, or queues.
+
+- Input is validated where it enters, and errors use the project's existing error shape and the right status code.
+- Is the response or contract still compatible with existing clients? Changing it is a Restricted change.
+- Every new endpoint or job has the same auth and permission checks as its neighbours (Security Validation).
+- Is it safe to run twice — a retried request, a redelivered message, a job that restarts halfway?
+- What happens when two requests hit the same data at once? No lost updates or check-then-write races.
+- Writes that belong together succeed or fail together.
+- Migrations are safe on existing data and can be rolled back; long ones don't lock a busy table.
+- List endpoints have a limit or pagination; outbound calls have a timeout.
+- Errors aren't swallowed. They're logged with enough context to debug, and without secrets or personal data.
+- Connections, files, and other handles are released, including on the failure path.
+- Settings come through the project's existing config mechanism, not hardcoded values.
+
+---
+
+## Performance
+
+Load when the change is on a hot path, queries or loops over data, renders large lists, or the user asks for optimization.
+
+- Is this path actually performance-sensitive — does it run per request, per item, per frame, or on large data? If not, stop here and write the clear version.
+- Any query or network call inside a loop (N+1)? Any query fetching more rows or columns than it uses?
+- Anything loading a whole dataset into memory that could be paged or streamed?
+- For UI: does the change add work to every render that could run once?
+- Measure before and after with the project's own tools and report the numbers. No measurement, no claim of improvement.
+- No caching until a measurement says it's needed, and then say what invalidates it.
+
+---
+
 ## Completion Checklist
 
 Run during the final review of any non-trivial change. Any "no" means simplify, fix, or ask before declaring done.

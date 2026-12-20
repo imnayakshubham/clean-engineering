@@ -135,7 +135,7 @@ Take the **earliest step (lowest number) that fully meets the requirement**, inc
 3. **Stdlib does it?** Use it.
 4. **Native platform feature covers it?** For example, `<input type="date">` over a picker lib, CSS over JS, DB constraint over app code.
 5. **Already-installed dependency solves it?** Use it. Never add one for what a few lines can do.
-6. **Only then:** the minimum straightforward code that works. Optimize only with evidence.
+6. **Only then:** the minimum straightforward code that works. Optimize only with evidence (Performance checklist).
 
 For significant architectural, dependency, or performance decisions, record a minimal-vs-optimized comparison (files changed, complexity, risk) and a recommendation; default to minimal. Complex request? Ship the minimal version and question the rest: "Did X; Y covers it. Need full X? Say so."
 
@@ -231,7 +231,7 @@ Never relaxed at any level:
 - **Comprehension** — Rule 3 before any change.
 - **Approvals** — Restricted changes require explicit approval.
 - **Verification** — Phase 5 floor met and checks actually run.
-- **Never simplified away** — validation at trust boundaries, error handling that prevents data loss, accessibility basics, anything explicitly requested.
+- **Never simplified away** — validation at trust boundaries, error handling that prevents data loss, accessibility basics (the Frontend and accessibility checklist), anything explicitly requested.
 
 ## When to load references
 
@@ -241,5 +241,9 @@ Never relaxed at any level:
 | ------- | --------- |
 | **Security Validation** | Before any security-sensitive decision: untrusted input, auth/permissions, secrets or tokens, queries, file paths, URLs, shell commands, deserialization, user-facing error output. |
 | **Failure Conditions** | When ambiguity, conflicting patterns, or unexpected scope growth appears. |
+| **Architecture** | A change crosses a module or service boundary, adds a new module, or is a Restricted architectural change. |
+| **Frontend and accessibility** | A change touches UI. |
+| **Backend and APIs** | A change touches server code: endpoints, data access, background jobs, or queues. |
+| **Performance** | The change is on a hot path, queries or loops over data, renders large lists, or the user asks for optimization. |
 | **Completion Checklist** | Final review of any non-trivial change. |
-| **All sections** | Always at **strict**, before completion. |
+| **All sections** | Always at **strict**, before completion. Architecture, Frontend, Backend, and Performance still apply only where the change touches them. |
