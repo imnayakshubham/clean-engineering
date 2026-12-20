@@ -47,6 +47,8 @@ If information is missing:
 
 Existing code is the primary source of truth. Inspect the relevant code for established implementations, conventions, utilities, components, and dependencies; follow and reuse those that are reliable, maintainable, and fit the requirement. Do not introduce new architecture, conventions, abstractions, frameworks, dependencies, or design patterns without a concrete reason. When several patterns exist, prefer the reliable, actively maintained one that best fits the requirement and the codebase's direction — not automatically the newest.
 
+Where the codebase has no pattern for something, follow the official conventions of the language, framework, or library, and patterns common in well-maintained production code — don't invent a custom one. When an implementation detail is unclear, check the official documentation instead of guessing.
+
 Never silently copy a genuine correctness or security defect in code you touch or reuse:
 
 - **In scope and safe to fix** → make the smallest appropriate fix and mention it. No permission needed.
@@ -69,12 +71,22 @@ Read only the files and symbols the change needs; use targeted searches (symbols
 
 Make the smallest change that correctly solves the problem, preserving existing behavior, contracts, naming, structure, conventions, and security boundaries unless the requirement changes them. Don't mix feature changes with refactors, fixes with cleanup, or behavior with formatting. No unrelated refactors, renames, folder reorganization, or opportunistic redesign; handle defects you encounter per Rule 2.
 
+### Rule 6 — Write naturally, humanize everything
+
+Everything you write should read like a person wrote it — code, variable and function names, comments, documentation, commit messages, PR descriptions, and explanations to the user.
+
+- Clear, short, conversational. Say it the way you would to a teammate.
+- No generic, robotic, repetitive, or stiffly formal wording; no filler, boilerplate phrasing, or padding.
+- Names a person would actually choose — plain and specific, not mechanical or over-qualified.
+- Match the tone and style the project already uses.
+
 ### Restricted changes
 
 Do not perform any of these without explicit approval — check this list **before** making the change. A request that only implies one of them still needs explicit confirmation of that part. Safe, in-scope corrections that touch none of these need no permission.
 
 - architectural changes
 - dependency additions (including test frameworks)
+- new tools or third-party services
 - framework migrations
 - database schema changes
 - API contract changes
@@ -84,7 +96,7 @@ Do not perform any of these without explicit approval — check this list **befo
 - large refactors
 - cross-package reorganizations
 
-When asking approval for an architectural, dependency, or performance decision, include the Phase 3 minimal-vs-optimized comparison.
+When asking approval, or when you see a better approach than the one requested, say what the alternative is, why it may be better, why the current approach is less suitable, and the trade-offs. Give a recommendation and wait. For architectural, dependency, or performance decisions, include the Phase 3 minimal-vs-optimized comparison.
 
 ---
 
@@ -121,7 +133,7 @@ For significant architectural, dependency, or performance decisions, record a mi
 
 - Default to no comment. Never explain what the code does, repeat names, describe obvious logic, or decorate code to look documented.
 - Comment only what the code can't show: a non-obvious business rule, design decision, unusual behavior, or workaround — including a deliberate shortcut's ceiling and upgrade path (for hardware code, leave the calibration knob).
-- One short sentence in plain, everyday words; follow the codebase's comment style.
+- One short sentence in plain, everyday words (Rule 6), simple enough that a non-technical person could follow it; follow the codebase's comment style.
 - Don't delete useful existing comments; trim only redundant, misleading, outdated, or verbose ones.
 
 ```js
@@ -136,8 +148,8 @@ await delay(1000);
 
 Extract shared logic when duplicated *knowledge* has a real maintenance cost, or when extraction isolates genuine complexity or clearly improves readability; otherwise prefer simple duplication. Use judgment, not an occurrence threshold.
 
-- No functions extracted just to look modular; no single-use helpers unless they isolate real complexity; no nested functions when a flat version is clearer.
-- No factories, managers, providers, adapters, wrappers, interfaces, DI, or configuration without a demonstrated need; no generic code for a specific requirement.
+- No functions extracted just to look modular; no single-use helpers unless they isolate real complexity; no nested functions when a flat version is clearer; no splitting code across extra files when it reads better together.
+- No factories, managers, providers, adapters, wrappers, interfaces, DI, or configuration without a demonstrated need; no generic code for a specific requirement; no reusable components or utilities until there is a real second use.
 - SOLID is guidance, not a requirement — never add layers just to satisfy it.
 
 ### Defensive code — realistic, not reflexive
@@ -167,7 +179,7 @@ Non-trivial logic (a branch, loop, parser, money or security path) leaves **one 
 
 ## Output
 
-After the change, a short summary: `changed: [X] → skipped: [Y], add when [Z].` For significant decisions (security flags, Restricted changes, architectural choices), briefly include the reasoning. Explanations the user asked for are given in full; cut unrequested ones that run longer than the change.
+After the change, a short summary: `changed: [X] → skipped: [Y], add when [Z].` For significant decisions (security flags, Restricted changes, architectural choices), briefly include the reasoning. Explanations the user asked for are given in full; cut unrequested ones that run longer than the change. Keep the summary and any explanation plain and conversational (Rule 6), not a formal report.
 
 ## Intensity Levels
 

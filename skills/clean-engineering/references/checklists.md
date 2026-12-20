@@ -54,13 +54,14 @@ Run during the final review of any non-trivial change. Any "no" means simplify, 
 
 ### Code quality
 
-- Existing project patterns and utilities followed (Rule 2)?
+- Existing project patterns and utilities followed, and official framework conventions where the project has none (Rule 2)?
 - Simplest maintainable implementation — no more complicated than the requirement?
 - No unnecessary abstractions, helpers, nested functions, indirection, or decomposition?
 - Self-explanatory names and straightforward logic, with no clever compression to save lines?
 - No unnecessary dependencies or configuration?
 - Types and schemas reused and consistent; inputs and outputs typed where needed; no unnecessary `any`, unsafe casts, or suppressions; untrusted data validated at runtime (Phase 4 Types and schemas)?
 - No unnecessary comments; any necessary comment short, plain, and only what's needed (Phase 4 Comments)?
+- Everything written — names, comments, docs, commit messages, the summary — reads like a person wrote it; no robotic, formal, or filler wording (Rule 6)?
 
 ### Scope & verification
 
